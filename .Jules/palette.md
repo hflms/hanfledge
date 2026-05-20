@@ -27,3 +27,6 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+## 2026-05-20 - Custom Loading Spinner Accessibility
+**Learning:** Custom loading indicators (like purely CSS-based spinners) are invisible to screen readers without semantic markup. They won't announce when loading begins or ends, causing non-visual users to miss critical state changes like async data fetching or transitions.
+**Action:** Always add `role="status"` and an `aria-label` (e.g. "Loading...") to the spinner container. Any purely visual child elements forming the spinner itself should be hidden from assistive technologies using `aria-hidden="true"`.
