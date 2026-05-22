@@ -27,3 +27,7 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+
+## 2024-05-22 - [Loading Spinner Accessibility]
+**Learning:** Found that custom visual loading spinners across the application were missing standard ARIA roles, causing screen readers to remain silent during async operations, leading to user confusion about app state.
+**Action:** Applied `role="status"` and `aria-label="加载中"` to the outer wrapper of `LoadingSpinner.tsx` and Next.js `loading.tsx` boundaries, and used `aria-hidden="true"` on the purely visual spinner elements and duplicate text to ensure clean, non-redundant screen reader announcements.
