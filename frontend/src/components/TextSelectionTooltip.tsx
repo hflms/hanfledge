@@ -63,7 +63,7 @@ export default function TextSelectionTooltip({ onAsk }: Props) {
   if (!position || !selectedText) return null;
 
   return (
-    <div
+    <button
       className={styles.tooltip}
       style={{ top: position.top, left: position.left }}
       onMouseDown={(e) => {
@@ -79,8 +79,10 @@ export default function TextSelectionTooltip({ onAsk }: Props) {
         window.getSelection()?.removeAllRanges();
       }}
       title="对选中的内容提问"
+      aria-label="对选中的内容提问"
+      type="button"
     >
-      ✨ 问 AI
-    </div>
+      <span aria-hidden="true">✨</span> 问 AI
+    </button>
   );
 }
