@@ -766,7 +766,7 @@ export default function SystemSettingsPage() {
                     : '配置向量化提供商及模型，设为生效后用于知识库检索。'}
                 </p>
               </div>
-              <button type="button" className={styles.modalClose} onClick={closeModelModal} aria-label="关闭对话框">×</button>
+              <button type="button" className={styles.modalClose} onClick={closeModelModal} aria-label="关闭对话框"><span aria-hidden="true">×</span></button>
             </div>
 
             <div className={styles.modalBody}>
