@@ -27,3 +27,7 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+
+## 2025-05-18 - Skill Test Overlay Accessibility
+**Learning:** Custom overlays like SkillTestOverlay lack native dialog accessibility features, causing them to be invisible to screen readers as distinct dialogs and trapping keyboard users who expect 'Escape' to dismiss them.
+**Action:** Always implement `role="dialog"`, `aria-modal="true"`, `aria-labelledby` with a unique `useId()`, and a `keydown` listener for 'Escape' when building custom modal components instead of using native `<dialog>`.
