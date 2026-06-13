@@ -27,3 +27,7 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+
+## 2024-05-20 - Accessible Literal Text Icons (e.g., ✕)
+**Learning:** Using literal text characters like "✕" or "✖" for close buttons without semantic markup causes screen readers to read the character out loud (e.g., "Multiplication X"), which is confusing for non-visual users navigating UI overlays or modals.
+**Action:** When implementing icon-only buttons using text characters instead of SVG icons, always add an explicit `aria-label` to the parent `<button>` (e.g., `aria-label="关闭对话框"`) and wrap the purely visual character in a `<span aria-hidden="true">` to hide it from screen readers.
