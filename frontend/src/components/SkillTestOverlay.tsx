@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useId } from 'react';
 import styles from './SkillTestOverlay.module.css';
 
 interface SkillTestOverlayProps {
@@ -9,6 +9,18 @@ interface SkillTestOverlayProps {
 
 export default function SkillTestOverlay({ question, onClose, onSubmit }: SkillTestOverlayProps) {
     const [answer, setAnswer] = useState('');
+    const id = useId();
+    const titleId = `skill-test-title-${id}`;
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                onClose();
+            }
+        };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [onClose]);
 
     const handleSubmit = () => {
         if (!answer.trim()) return;
@@ -17,8 +29,13 @@ export default function SkillTestOverlay({ question, onClose, onSubmit }: SkillT
 
     return (
         <div className={styles.overlay}>
-            <div className={styles.card}>
-                <div className={styles.header}>🎓 阶段性能力测试</div>
+            <div
+                className={styles.card}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+            >
+                <div id={titleId} className={styles.header}>🎓 阶段性能力测试</div>
                 <div className={styles.body}>
                     <p className={styles.questionText}>{question}</p>
                     <textarea 
