@@ -27,3 +27,9 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+## 2026-06-22 - Accessible Dismissable Drawers/Popovers
+**Learning:** When implementing popovers or drawers (like ), requiring an explicit click on the toggle button to close it creates a poor UX, especially for keyboard/screen reader users. Native dismissability expectations (Escape key, click outside) are crucial.
+**Action:** Always use  to attach  (for Escape) and  (for outside clicks) event listeners, while utilizing  to distinguish the component boundary from the rest of the document. Ensure cleanup of these listeners when the component unmounts.
+## 2024-05-20 - Accessible Dismissable Drawers/Popovers
+**Learning:** When implementing popovers or drawers (like SkillHistoryDrawer), requiring an explicit click on the toggle button to close it creates a poor UX, especially for keyboard/screen reader users. Native dismissability expectations (Escape key, click outside) are crucial.
+**Action:** Always use `useEffect` to attach `keydown` (for Escape) and `mousedown` (for outside clicks) event listeners, while utilizing `useRef` to distinguish the component boundary from the rest of the document. Ensure cleanup of these listeners when the component unmounts.
