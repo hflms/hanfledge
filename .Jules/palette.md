@@ -27,3 +27,7 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+
+## 2024-06-29 - Slide-over Drawer Dismissability
+**Learning:** Similar to dropdowns, slide-over panels or drawers (like `SkillHistoryDrawer`) can trap keyboard focus or confuse users if they lack native dismissability. Users instinctively press the Escape key or click outside to close side-panels.
+**Action:** Implement proper keyboard (`Escape` key) and click-outside (`mousedown`) dismissal for all drawer components using `useEffect`, explicitly exempting the toggle button to prevent toggling collisions.
