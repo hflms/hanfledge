@@ -27,3 +27,7 @@
 ## 2024-04-21 - Survey Block Native Button Accessibility Refactor
 **Learning:** Replacing manually constructed accessible elements (`<span>` and `<li>` with `role="button"` and `tabIndex`) with native `<button type="button">` elements is superior. Native buttons implicitly handle keyboard events like "Enter" and "Space" reducing boilerplate (e.g. `onKeyDown`) and ensuring correct semantic interactions without extra Javascript overhead.
 **Action:** When implementing new clickable options or items in lists/grids, strictly utilize `<button>` tags and apply CSS to style them as block or inline components, instead of adding ARIA button roles to non-interactive elements.
+
+## 2026-04-03 - Accessible Slide-over Panel Dismissability
+**Learning:** Slide-over panels (drawers) must provide standard dismissability expectations similar to modals and dropdowns. Users expect to close them using the Escape key or by clicking outside the panel, which is crucial for accessibility and avoiding trapping keyboard users.
+**Action:** Always implement a `keydown` listener for the 'Escape' key and a `mousedown` listener to detect outside clicks within a `useEffect` when the drawer is open. Ensure the toggle button is exempted from the outside click logic to prevent state conflicts during manual toggling.
