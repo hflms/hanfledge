@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useId } from 'react';
+import React, { useState, useId, useEffect, useRef } from 'react';
 import styles from './SkillHistoryDrawer.module.css';
 
 export interface SkillHistoryItem {
@@ -20,11 +20,42 @@ export default function SkillHistoryDrawer({ items, onItemClick }: SkillHistoryD
     const [isOpen, setIsOpen] = useState(false);
     const id = useId();
     const drawerId = `drawer-${id}`;
+    const drawerRef = useRef<HTMLDivElement>(null);
+    const toggleBtnRef = useRef<HTMLButtonElement>(null);
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsOpen(false);
+            }
+        };
+
+        const handleOutsideClick = (e: MouseEvent) => {
+            if (
+                drawerRef.current &&
+                !drawerRef.current.contains(e.target as Node) &&
+                toggleBtnRef.current &&
+                !toggleBtnRef.current.contains(e.target as Node)
+            ) {
+                setIsOpen(false);
+            }
+        };
+
+        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('mousedown', handleOutsideClick);
+        return () => {
+            document.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('mousedown', handleOutsideClick);
+        };
+    }, [isOpen]);
 
     return (
         <>
             {/* Toggle Button */}
             <button 
+                ref={toggleBtnRef}
                 className={styles.toggleBtn}
                 onClick={() => setIsOpen(!isOpen)}
                 title={isOpen ? '收起历史' : '展开历史'}
@@ -37,6 +68,7 @@ export default function SkillHistoryDrawer({ items, onItemClick }: SkillHistoryD
 
             {/* Drawer */}
             <div
+                ref={drawerRef}
                 id={drawerId}
                 className={`${styles.drawer} ${isOpen ? styles.drawerOpen : ''}`}
             >
